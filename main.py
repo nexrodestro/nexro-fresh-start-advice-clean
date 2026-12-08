@@ -14,7 +14,8 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 120, len(LINE)
+    if not 1 <= len(LINE) <= 120:
+        raise ValueError(f"line is {len(LINE)} characters, gate is 1-120")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE)
